@@ -1,6 +1,7 @@
+
 streamlit
 tensorflow==2.21.0
-keras==3.13.2
+keras>=3.16
 keras-hub==0.34.0
 huggingface_hub
 numpy
