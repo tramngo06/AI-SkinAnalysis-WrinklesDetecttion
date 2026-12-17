@@ -130,16 +130,16 @@ def load_model():
         num_classes=1
     )
 
-    # Download trained weights from Hugging Face
+    # Download NEW trained weights from Hugging Face
     weights_path = hf_hub_download(
         repo_id="tramngo2003/WrinklesDetection",
-        filename="swin_unet_finetuned.weights.h5",
+        filename="swin_unet_finetuned_v2.weights.h5",
         repo_type="model"
     )
 
-    # Load best fine-tuned weights
+    # Load new fine-tuned weights
     swin_unet.load_weights(weights_path)
 
-    print("Best fine-tuned model loaded successfully!")
+    print("Swin-Tiny + U-Net V2 loaded successfully!")
 
     return swin_unet
