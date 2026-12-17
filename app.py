@@ -22,7 +22,7 @@ def get_model():
 # 3. Wrinkle detection function
 def analyze_wrinkles(image, threshold=0.3):
 
-    swin_unet = get_model()
+    unet_model = get_model()
 
     # Convert image to RGB
     image = image.convert("RGB")
@@ -36,10 +36,10 @@ def analyze_wrinkles(image, threshold=0.3):
     img_array = np.expand_dims(img_array, axis=0)
 
     # Predict wrinkle mask
-    prediction = swin_unet.predict(
-        img_array, verbose=0
+    prediction = unet_model.predict(
+    img_array, verbose=0
     )[0, :, :, 0]
-
+    
     # Convert prediction to binary mask
     binary_mask = prediction >= threshold
 
@@ -74,9 +74,9 @@ def analyze_wrinkles(image, threshold=0.3):
 
 
 # 4. Website title and description
-st.title("✨ AI Skin Analysis")
+st.title("Wrinkles Detection App - AI Skin Analysis")
 
-st.subheader("Wrinkle Detection using Swin-Tiny + U-Net")
+st.subheader("Wrinkles Detection using U-Net Model")
 
 st.write(
     "Upload a facial image to detect wrinkle regions "
@@ -152,12 +152,14 @@ st.divider()
 st.markdown("""
 ### About This Project
 
-This application uses a Swin-Tiny Transformer encoder
-combined with a U-Net decoder to perform facial wrinkle
-segmentation.
+This application uses a U-Net deep learning model to detect
+and segment facial wrinkles.
 
-The model was pretrained using weak masks and fine-tuned
-using manually annotated wrinkle masks.
+The model was pretrained using weak wrinkle masks and
+fine-tuned using manually annotated wrinkle masks.
+
+The application identifies wrinkle regions, generates
+segmentation masks, and calculates predicted wrinkle coverage.
 
 This application is a research demonstration and is not
 intended for medical diagnosis.
